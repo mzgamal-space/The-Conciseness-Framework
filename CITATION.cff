@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The Conciseness Framework: Deductively Closed Epistemology, Modal Ontology, Finite Infinity, Actualization Calculus, Computational Knowledge Theory, and Embodied Consciousness (Pillars 1–5)"
+title: "The Conciseness Framework: Deductively Closed Epistemology, Modal Ontology, Finite Infinity, Actualization Calculus, Computational Knowledge Theory, Embodied Consciousness, and Quantized Cosmology (Pillars 1–6)"
 message: "If you use these monographs, mathematical proofs, or numerical validation scripts in academic research, please cite this repository as below."
 type: software
 authors:
@@ -19,10 +19,12 @@ abstract: >-
   v6.0), computational complexity and unsimulable reality (Pillar 4: The Computational
   Knowledge Theory, v4.0), embodied cognition, Complete Understanding (Phi_comp),
   and knowledge-density acceleration (Pillar 5: Consciousness Operations as Prime
-  Reductions, v4.1), together with the cross-pillar Complete Understanding and
-  Epistemic Consilience Standard (v1.1). Each pillar is accompanied by standalone
-  mathematical verification scripts and publication-grade figures validating all
-  analytical claims and numerical simulations.
+  Reductions, v4.1), quantized physics, fine-structure CAKI optimality, Chalker-Coddington
+  QHE criticality, causal-set space, gravitational co-stability, and TPQ cosmogenesis
+  (Pillar 6: The First Quanta Theory, v2.0), together with the cross-pillar Complete
+  Understanding and Epistemic Consilience Standard (v1.2). Each pillar is accompanied
+  by standalone mathematical verification scripts and publication-grade figures validating
+  all analytical claims and numerical simulations.
 keywords:
   - epistemology
   - modal-logic
@@ -35,6 +37,12 @@ keywords:
   - consciousness
   - knowledge-density
   - epistemic-consilience
+  - fine-structure-constant
+  - quantum-hall-effect
+  - causal-sets
+  - quantum-gravity
+  - cosmology
+  - landauer-principle
 license: CC-BY-4.0
-version: "2.4.0"
-date-released: "2026-11-24"
+version: "2.5.0"
+date-released: "2026-12-06"
