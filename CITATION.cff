@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The Conciseness Framework: Deductively Closed Epistemology, Modal Ontology, Finite Infinity, Actualization Calculus, Computational Knowledge Theory, Embodied Consciousness, and Quantized Cosmology (Pillars 1–6)"
+title: "The Conciseness Framework: Deductively Closed Epistemology, Modal Ontology, Finite Infinity, Actualization Calculus, Computational Knowledge Theory, Embodied Consciousness, Quantized Cosmology, and Prime-Base Intelligence (Pillars 1–7)"
 message: "If you use these monographs, mathematical proofs, or numerical validation scripts in academic research, please cite this repository as below."
 type: software
 authors:
@@ -21,11 +21,15 @@ abstract: >-
   and knowledge-density acceleration (Pillar 5: Consciousness Operations as Prime
   Reductions, v4.1), quantized physics, fine-structure CAKI optimality, Chalker-Coddington
   QHE criticality, causal-set space, gravitational co-stability, and TPQ cosmogenesis
-  (Pillar 6: The First Quanta Theory, v2.0), together with the cross-pillar Complete
-  Understanding and Epistemic Consilience Standard (v1.2). Each pillar is accompanied
-  by standalone mathematical verification scripts and publication-grade figures validating
-  all analytical claims and numerical simulations.
+  (Pillar 6: The First Quanta Theory, v2.0), and computational agency, log-barrier
+  inference governance, vectorized FDSA pruning, living-knowledge branching, PGSA
+  safety, and hard human sovereignty (Pillar 7: Prime-Base Intelligence, v1.0),
+  together with the cross-pillar Complete Understanding and Epistemic Consilience
+  Standard (v1.3). Each pillar is accompanied by standalone mathematical verification
+  scripts and publication-grade figures validating all analytical claims and numerical
+  simulations.
 keywords:
+  - prime-base-intelligence
   - epistemology
   - modal-logic
   - philosophy-of-science
@@ -44,5 +48,5 @@ keywords:
   - cosmology
   - landauer-principle
 license: CC-BY-4.0
-version: "2.5.0"
-date-released: "2026-12-06"
+version: "3.0.0"
+date-released: "2026-12-07"

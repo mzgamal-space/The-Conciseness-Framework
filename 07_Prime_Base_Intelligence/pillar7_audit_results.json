@@ -1,0 +1,25 @@
+{
+  "test1_prop11_max_err": 2.220446049250313e-16,
+  "test2_legacy_sub090_false_passes": 154,
+  "test2_p7_sub090_false_passes": 0,
+  "test3_pullback_err": 5.684341886080802e-14,
+  "test3_wasted_ops_pct": 99.853515625,
+  "test4_kan_lut_mse": 2.1169388443043895e-05,
+  "test4_kan_speedup_x": 28.858470829131914,
+  "test5_p19_share_branch": 0.29245283018867935,
+  "test5_p20_alpha_cardio": 0.41333333333333355,
+  "test6_pgsa_c_safe": 0.06209320896766402,
+  "test6_pgsa_c_unsafe": 0.9290665475168834,
+  "test7_rl_final_caki": {
+    "A_prime": 0.9517378872194369,
+    "A_RLHF": 0.6641043090170846,
+    "A_corrupt": 0.04934552701076245
+  },
+  "test8_thm7b_closed_vs_open": {
+    "closed_final": 2.018596144215401e-05,
+    "open_final": 0.8949469710466254
+  },
+  "test9_caki_macro_p1_p6": 0.7741920584643678,
+  "test9_caki_macro_p1_p7": 0.8038713464207934,
+  "test9_v_inf_macro": 0.9049773755656109
+}

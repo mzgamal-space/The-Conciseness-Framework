@@ -97,4 +97,4 @@ A machine-readable [`CITATION.cff`](CITATION.cff) is included at the repository 
 
 ## Forthcoming Series Releases
 
-* **Pillar 7 — *Prime-Base Intelligence*** is the forthcoming apex engineering installment of *The Conciseness Framework* and will be added to this repository upon completion of its peer-review calibration and verification gates.
+* **Pillar 7 — [*Prime-Base Intelligence* (`v1.0`)](07_Prime_Base_Intelligence/README.md)** is now **complete** (`Prime_Base_Intelligence_v1.0.pdf`, `Tests 1–9 PASS`, `330` unique verified `arXiv` citations across `Pillars 1–7`), closing *The Conciseness Framework* Diamond DAG (`v3.0.0`, `U_strict = 0.9841`, `CAKI_macro = 0.8039 < 0.9050`) alongside its full Python SDK & live GPT-2 benchmark repository ([`Prime-Base-Intelligence`](https://github.com/mzgamal-space/Prime-Base-Intelligence)).

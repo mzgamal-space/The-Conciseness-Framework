@@ -170,23 +170,24 @@ def generate_architecture_diagram():
         bbox=dict(boxstyle="round,pad=0.2", facecolor="#FEF2F2", edgecolor="#FCA5A5", lw=0.9),
     )
 
-    # Downstream forthcoming apex notice box
+    # Completed Series Apex: Pillar 7 — Prime-Base Intelligence (v1.0)
     forth = FancyBboxPatch(
-        (1.65, 0.35), 6.70, 0.90,
-        boxstyle="round,pad=0.05,rounding_size=0.12",
-        facecolor=MUTED_BG, edgecolor=SLATE, linewidth=1.2, linestyle="--",
+        (1.35, 0.30), 7.30, 1.05,
+        boxstyle="round,pad=0.06,rounding_size=0.14",
+        facecolor="#CCFBF1", edgecolor=TEAL, linewidth=1.9, linestyle="-",
     )
     ax.add_patch(forth)
     ax.text(
-        5.0, 0.80,
-        "Forthcoming Series Apex (In Preparation — Zero Premature Forward References):\n"
-        "Pillar 7 — Prime-Base Intelligence (PBI: Engineering Synthesis of Pillars 1–6)",
-        ha="center", va="center", fontsize=8.2, color=SLATE, linespacing=1.35, style="italic",
+        5.0, 0.84,
+        "PILLAR 7 — AI & Agency Domain (v1.0): Prime-Base Intelligence (PBI)\n"
+        "Log-Barrier Prop 1.1 | Vectorized FDSA -> QCA -> Actualizer (NumPy/JAX) |\n"
+        "L0-L3 + P-19/P-20/Thm D | PGSA Safety & Hard Sovereignty | Live GPT-2 Steering",
+        ha="center", va="center", fontsize=7.9, color=NAVY, linespacing=1.32, fontweight="bold",
     )
     for cx in (2.60, 7.40):
         ax.annotate(
-            "", xy=(5.0 + (cx - 5.0) * 0.45, 1.31), xytext=(cx, 2.09),
-            arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.35", color=SLATE, lw=1.3, ls="--"),
+            "", xy=(5.0 + (cx - 5.0) * 0.45, 1.40), xytext=(cx, 2.09),
+            arrowprops=dict(arrowstyle="-|>,head_width=0.25,head_length=0.38", color=NAVY, lw=1.7, ls="-"),
         )
 
     fig.tight_layout()
@@ -199,7 +200,7 @@ def generate_architecture_diagram():
 def main():
     t0 = time.perf_counter()
     print("================================================================================")
-    print("  THE CONCISENESS FRAMEWORK — FULL MATHEMATICAL VALIDATION SUITE (PILLARS 1–6)  ")
+    print("  THE CONCISENESS FRAMEWORK — FULL MATHEMATICAL VALIDATION SUITE (PILLARS 1–7)  ")
     print("================================================================================\n")
 
     generate_architecture_diagram()
@@ -212,6 +213,7 @@ def main():
         ROOT / "04_Computational_Knowledge_Theory" / "validate_pillar4_ckt.py",
         ROOT / "05_Consciousness_Prime_Reductions" / "validate_pillar5_consciousness.py",
         ROOT / "06_First_Quanta_Theory" / "validate_pillar6_cosmos.py",
+        ROOT / "07_Prime_Base_Intelligence" / "validate_pillar7_pbi.py",
         ROOT / "00_Consilience_Standard" / "validate_consilience_standard.py",
     ]
 
@@ -225,7 +227,7 @@ def main():
 
     elapsed = time.perf_counter() - t0
     print("================================================================================")
-    print(f"  ALL PILLARS (1–6) MATHEMATICAL PROOFS & FIGURES VERIFIED IN {elapsed:.2f}s  ")
+    print(f"  ALL PILLARS (1–7) MATHEMATICAL PROOFS & FIGURES VERIFIED IN {elapsed:.2f}s  ")
     print("================================================================================")
 
 
