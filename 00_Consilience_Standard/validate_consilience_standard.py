@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
 """
 validate_consilience_standard.py — Portable Cross-Pillar Epistemic Consilience Standard (Phi_comp)
-Validation Suite & Publication Figure Generator (Pillars 1-6 Public Release, Version 1.2).
+Validation Suite & Publication Figure Generator (Pillars 1-7 Public Release, Version 1.3).
 
 Verifies formally:
   1. Complete 11-Question-Operator Pareto Optimality & Blind-Man Substitution Excess Matrix
      (all 110 off-diagonal Delta C(omega_q <- omega_a) > 0, P5 Thm 3.3 & Thm 3.5).
-  2. Canonical 6-Pillar x 11-Question-Operator Epistemic Co-Operation Partition Matrix across
-     completed Pillars 1-6 (PRI = Primary Owner, CO-OP = Co-Operating Support, DEL = Delegation Certificate),
+  2. Canonical 7-Pillar x 11-Question-Operator Epistemic Co-Operation Partition Matrix across
+     completed Pillars 1-7 (PRI = Primary Owner, CO-OP = Co-Operating Support, DEL = Delegation Certificate),
      guaranteeing 11/11 operator closure and strict P1 Root immutability / DAG acyclicity / P5<->P6 isolation.
   3. Dual-Level Strict Leontief Certification (U_strict), Continuous Graded Diagnostic (U_graded),
      and 5 Epistemic Consilience Regimes comparing Single-Pillar Overreach, Unaligned Co-Operation,
-     Contradiction-Contaminated Stacks, Partial Core Stacks (P1-P4), and Linked P1-P6 Stacks
-     below coupled ceiling v_inf = 1 / (1 + gamma_ssot * 6).
-  4. Verified primary arXiv literature corpus manifest check (268 unique IDs across P1-P6).
+     Contradiction-Contaminated Stacks, Partial 6-Pillar Stack (P1-P6), and Linked P1-P7 Stacks
+     below coupled ceiling v_inf = 1 / (1 + gamma_ssot * 7) = 0.904977.
+  4. Verified primary arXiv literature corpus manifest check (330 unique IDs across P1-P7).
 
 Generates publication figures (300 DPI PNG + vector SVG) in ./figures/:
-  - fig_consilience_p1_p6_1_operator_matrix_and_blind_men_excess.png / .svg
-  - fig_consilience_p1_p6_2_consilience_scores_and_caki_regimes.png / .svg
+  - fig_consilience_p1_p7_1_operator_matrix_and_blind_men_excess.png / .svg
+  - fig_consilience_p1_p7_2_consilience_scores_and_caki_regimes.png / .svg
 """
 
 from __future__ import annotations
@@ -65,21 +65,21 @@ Q_OPERATORS: List[Tuple[str, str, np.ndarray]] = [
     ("Should/Ought", "W",   np.array([0.20, 0.26, 0.22, 0.16, 0.16])),
 ]
 OP_NAMES = [op[0] for op in Q_OPERATORS]
-P1_P6_IDS = ["P1", "P2", "P3", "P4", "P5", "P6"]
+P1_P7_IDS = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
 
-# Canonical P1-P6 Epistemic Co-Operation Partition Matrix
-P1_P6_PARTITION: Dict[str, Dict[str, str]] = {
-    "What":         {"P1": "PRIMARY",  "P2": "CO-OP",    "P3": "DELEGATE", "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP"},
-    "Where":        {"P1": "DELEGATE", "P2": "PRIMARY",  "P3": "CO-OP",    "P4": "DELEGATE", "P5": "DELEGATE", "P6": "CO-OP"},
-    "Why":          {"P1": "PRIMARY",  "P2": "DELEGATE", "P3": "CO-OP",    "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP"},
-    "How":          {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "PRIMARY",  "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP"},
-    "Who":          {"P1": "CO-OP",    "P2": "DELEGATE", "P3": "DELEGATE", "P4": "DELEGATE", "P5": "PRIMARY",  "P6": "DELEGATE"},
-    "When":         {"P1": "PRIMARY",  "P2": "PRIMARY",  "P3": "CO-OP",    "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP"},
-    "How much":     {"P1": "CO-OP",    "P2": "CO-OP",    "P3": "CO-OP",    "P4": "PRIMARY",  "P5": "DELEGATE", "P6": "CO-OP"},
-    "Which":        {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "PRIMARY",  "P4": "CO-OP",    "P5": "CO-OP",    "P6": "DELEGATE"},
-    "Whether/If":   {"P1": "CO-OP",    "P2": "PRIMARY",  "P3": "DELEGATE", "P4": "PRIMARY",  "P5": "CO-OP",    "P6": "CO-OP"},
-    "What if":      {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "DELEGATE", "P4": "CO-OP",    "P5": "PRIMARY",  "P6": "DELEGATE"},
-    "Should/Ought": {"P1": "CO-OP",    "P2": "DELEGATE", "P3": "DELEGATE", "P4": "CO-OP",    "P5": "PRIMARY",  "P6": "DELEGATE"},
+# Canonical P1-P7 Epistemic Co-Operation Partition Matrix
+P1_P7_PARTITION: Dict[str, Dict[str, str]] = {
+    "What":         {"P1": "PRIMARY",  "P2": "CO-OP",    "P3": "DELEGATE", "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP",    "P7": "CO-OP"},
+    "Where":        {"P1": "DELEGATE", "P2": "PRIMARY",  "P3": "CO-OP",    "P4": "DELEGATE", "P5": "DELEGATE", "P6": "CO-OP",    "P7": "DELEGATE"},
+    "Why":          {"P1": "PRIMARY",  "P2": "DELEGATE", "P3": "CO-OP",    "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP",    "P7": "DELEGATE"},
+    "How":          {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "PRIMARY",  "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP",    "P7": "CO-OP"},
+    "Who":          {"P1": "CO-OP",    "P2": "DELEGATE", "P3": "DELEGATE", "P4": "DELEGATE", "P5": "PRIMARY",  "P6": "DELEGATE", "P7": "CO-OP"},
+    "When":         {"P1": "PRIMARY",  "P2": "PRIMARY",  "P3": "CO-OP",    "P4": "DELEGATE", "P5": "CO-OP",    "P6": "CO-OP",    "P7": "DELEGATE"},
+    "How much":     {"P1": "CO-OP",    "P2": "CO-OP",    "P3": "CO-OP",    "P4": "PRIMARY",  "P5": "DELEGATE", "P6": "CO-OP",    "P7": "CO-OP"},
+    "Which":        {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "PRIMARY",  "P4": "CO-OP",    "P5": "CO-OP",    "P6": "DELEGATE", "P7": "CO-OP"},
+    "Whether/If":   {"P1": "CO-OP",    "P2": "PRIMARY",  "P3": "DELEGATE", "P4": "PRIMARY",  "P5": "CO-OP",    "P6": "CO-OP",    "P7": "DELEGATE"},
+    "What if":      {"P1": "DELEGATE", "P2": "DELEGATE", "P3": "DELEGATE", "P4": "CO-OP",    "P5": "PRIMARY",  "P6": "DELEGATE", "P7": "CO-OP"},
+    "Should/Ought": {"P1": "CO-OP",    "P2": "DELEGATE", "P3": "DELEGATE", "P4": "CO-OP",    "P5": "PRIMARY",  "P6": "DELEGATE", "P7": "CO-OP"},
 }
 
 DELTA_ACT = 1.0
@@ -87,10 +87,10 @@ I_CAP = 1000.0
 I_SCALE = 260.0
 K_D = 0.42
 K_MIN_BASE = max(DELTA_ACT / I_CAP, math.exp(-6.0))
-N_P1_P6 = 6.0
+N_P1_P7 = 7.0
 GAMMA_SSOT = 0.015
-V_INF_P1_P6 = 1.0 / (1.0 + GAMMA_SSOT * N_P1_P6)  # 0.917431
-K_MIN_COUPLED = max(K_MIN_BASE, 1.0 - V_INF_P1_P6)
+V_INF_P1_P7 = 1.0 / (1.0 + GAMMA_SSOT * N_P1_P7)  # 0.904977
+K_MIN_COUPLED = max(K_MIN_BASE, 1.0 - V_INF_P1_P7)
 
 TAU_COV = 0.85
 EPS_MERCY = 0.025
@@ -151,12 +151,12 @@ def compute_blind_men_matrix(b_energy: float = 11.0):
 def run_consilience_validation():
     delta_c, min_ex, mean_ex, max_ex, blind_10op = compute_blind_men_matrix()
 
-    # 1. Verify P1-P6 Partition Closure across all 11 Question Operators
+    # 1. Verify P1-P7 Partition Closure across all 11 Question Operators
     for op in OP_NAMES:
-        roles = P1_P6_PARTITION[op]
-        assert any(r == "PRIMARY" for r in roles.values()), f"Operator {op} lacks PRIMARY owner in P1-P6!"
-    # Verify inanimate P2, P3, P4, and P6 delegate Who cleanly to P5/P1
-    assert all(P1_P6_PARTITION["Who"][p] == "DELEGATE" for p in ("P2", "P3", "P4", "P6"))
+        roles = P1_P7_PARTITION[op]
+        assert any(r == "PRIMARY" for r in roles.values()), f"Operator {op} lacks PRIMARY owner in P1-P7!"
+    # Verify inanimate P2, P3, P4, and P6 delegate Who cleanly to P5/P1/P7
+    assert all(P1_P7_PARTITION["Who"][p] == "DELEGATE" for p in ("P2", "P3", "P4", "P6"))
 
     # 2. Verify repository artifacts & citation manifest
     required_scripts = [
@@ -166,54 +166,54 @@ def run_consilience_validation():
         REPO_ROOT / "04_Computational_Knowledge_Theory" / "validate_pillar4_ckt.py",
         REPO_ROOT / "05_Consciousness_Prime_Reductions" / "validate_pillar5_consciousness.py",
         REPO_ROOT / "06_First_Quanta_Theory" / "validate_pillar6_cosmos.py",
+        REPO_ROOT / "07_Prime_Base_Intelligence" / "validate_pillar7_pbi.py",
     ]
     for s in required_scripts:
         assert s.exists(), f"Missing shipped validation script: {s}"
 
-    corpus_file = REPO_ROOT / "citations" / "verified_arxiv_corpus_p1_to_p6.json"
+    corpus_file = REPO_ROOT / "citations" / "verified_arxiv_corpus_p1_to_p7.json"
     if corpus_file.exists():
         corpus = json.loads(corpus_file.read_text(encoding="utf-8"))
-        assert corpus.get("total_unique_arxiv_papers", 0) >= 268
+        assert corpus.get("total_unique_arxiv_papers", 0) >= 330
 
-    # 3. Compute exact coverage across P1-P6 subsets using normalized PRIMARY=3, CO-OP=1 weights
+    # 3. Compute exact coverage across P1-P7 subsets using normalized PRIMARY=3, CO-OP=1 weights
     def cov_for_subset(pillars_subset: List[str]) -> Dict[str, float]:
         cov = {}
         for op in OP_NAMES:
-            tot = sum(3.0 if r == "PRIMARY" else 1.0 for r in P1_P6_PARTITION[op].values() if r in ("PRIMARY", "CO-OP"))
+            tot = sum(3.0 if r == "PRIMARY" else 1.0 for r in P1_P7_PARTITION[op].values() if r in ("PRIMARY", "CO-OP"))
             got = sum(
-                (3.0 if P1_P6_PARTITION[op][p] == "PRIMARY" else 1.0)
+                (3.0 if P1_P7_PARTITION[op][p] == "PRIMARY" else 1.0)
                 for p in pillars_subset
-                if P1_P6_PARTITION[op][p] in ("PRIMARY", "CO-OP")
+                if P1_P7_PARTITION[op][p] in ("PRIMARY", "CO-OP")
             )
             cov[op] = got / tot
         return cov
 
     cov_p3_only = cov_for_subset(["P3"])
-    cov_p1_p4 = cov_for_subset(["P1", "P2", "P3", "P4"])
-    cov_p1_p5 = cov_for_subset(["P1", "P2", "P3", "P4", "P5"])
     cov_p1_p6 = cov_for_subset(["P1", "P2", "P3", "P4", "P5", "P6"])
-    assert all(abs(v - 1.0) < 1e-12 for v in cov_p1_p6.values())
+    cov_p1_p7 = cov_for_subset(["P1", "P2", "P3", "P4", "P5", "P6", "P7"])
+    assert all(abs(v - 1.0) < 1e-12 for v in cov_p1_p7.values())
 
     regime_specs = [
         ("1. Single Pillar Blind Man (P3)", {
             "cov": cov_p3_only, "scale": 1.0, "chi": 0.85, "fric": 0.016 + blind_10op,
             "rho": 0.45, "sig": 0.28, "sd": 0.40,
         }),
-        ("2. Unaligned P1-P6 (Mismatch)", {
-            "cov": cov_p1_p6, "scale": 0.85, "chi": 0.35, "fric": 0.280,
+        ("2. Unaligned P1-P7 (Mismatch)", {
+            "cov": cov_p1_p7, "scale": 0.85, "chi": 0.35, "fric": 0.280,
             "rho": 0.58, "sig": 0.22, "sd": 0.32,
         }),
-        ("3. Contaminated P1-P6 (Chi>0)", {
-            "cov": cov_p1_p6, "scale": 0.90, "chi": 2.65, "fric": 0.310,
+        ("3. Contaminated P1-P7 (Chi>0)", {
+            "cov": cov_p1_p7, "scale": 0.90, "chi": 2.65, "fric": 0.310,
             "rho": 0.66, "sig": 0.18, "sd": 0.24,
         }),
-        ("4. Partial Stack (P1-P4 / P1-P5)", {
-            "cov": cov_p1_p5, "scale": 1.0, "chi": 0.00, "fric": 0.016,
-            "rho": 0.92, "sig": 0.07, "sd": 0.07,
-        }),
-        ("5. Linked P1-P6 Consilience", {
+        ("4. Partial Stack (P1-P6)", {
             "cov": cov_p1_p6, "scale": 1.0, "chi": 0.00, "fric": 0.016,
-            "rho": 0.96, "sig": 0.04, "sd": 0.03,
+            "rho": 0.94, "sig": 0.06, "sd": 0.05,
+        }),
+        ("5. Linked P1-P7 Consilience", {
+            "cov": cov_p1_p7, "scale": 1.0, "chi": 0.00, "fric": 0.016,
+            "rho": 0.97, "sig": 0.04, "sd": 0.03,
         }),
     ]
 
@@ -251,24 +251,24 @@ def run_consilience_validation():
             "caki_hist": np.array(c_hist),
         }
 
-    r5 = regimes["5. Linked P1-P6 Consilience"]
+    r5 = regimes["5. Linked P1-P7 Consilience"]
     assert r5["cert"] is True
     for k, v in regimes.items():
-        if k != "5. Linked P1-P6 Consilience":
+        if k != "5. Linked P1-P7 Consilience":
             assert v["cert"] is False
             assert r5["u_strict"] > v["u_strict"]
             assert r5["u_graded"] > v["u_graded"]
             assert r5["caki_final"] > v["caki_final"]
-    assert r5["caki_final"] < V_INF_P1_P6
-    assert regimes["4. Partial Stack (P1-P4 / P1-P5)"]["caki_final"] > regimes["2. Unaligned P1-P6 (Mismatch)"]["caki_final"]
-    assert regimes["2. Unaligned P1-P6 (Mismatch)"]["caki_final"] > regimes["1. Single Pillar Blind Man (P3)"]["caki_final"]
-    assert regimes["3. Contaminated P1-P6 (Chi>0)"]["caki_final"] < regimes["1. Single Pillar Blind Man (P3)"]["caki_final"]
+    assert r5["caki_final"] < V_INF_P1_P7
+    assert regimes["4. Partial Stack (P1-P6)"]["caki_final"] > regimes["2. Unaligned P1-P7 (Mismatch)"]["caki_final"]
+    assert regimes["2. Unaligned P1-P7 (Mismatch)"]["caki_final"] > regimes["1. Single Pillar Blind Man (P3)"]["caki_final"]
+    assert regimes["3. Contaminated P1-P7 (Chi>0)"]["caki_final"] < regimes["1. Single Pillar Blind Man (P3)"]["caki_final"]
 
     print(
-        f"[PASS] Consilience Standard (Phi_comp P1-P6): 110/110 off-diag DeltaC>0 "
+        f"[PASS] Consilience Standard (Phi_comp P1-P7): 110/110 off-diag DeltaC>0 "
         f"(min={min_ex:.6f}, mean={mean_ex:.6f}, max={max_ex:.6f}, blind_10op={blind_10op:.6f}); "
-        f"Linked P1-P6 U_s={r5['u_strict']:.4f}, U_g={r5['u_graded']:.4f}, "
-        f"CAKI={r5['caki_final']:.4f} (< ceil={V_INF_P1_P6:.4f})."
+        f"Linked P1-P7 U_s={r5['u_strict']:.4f}, U_g={r5['u_graded']:.4f}, "
+        f"CAKI={r5['caki_final']:.4f} (< ceil={V_INF_P1_P7:.4f})."
     )
     for k, v in regimes.items():
         print(
@@ -281,37 +281,37 @@ def run_consilience_validation():
         "delta_c": delta_c, "min_ex": min_ex, "mean_ex": mean_ex,
         "max_ex": max_ex, "blind_10op": blind_10op,
         "regimes": regimes, "dt": dt,
-        "cov_p1_p4": cov_p1_p4, "cov_p1_p5": cov_p1_p5,
+        "cov_p1_p6": cov_p1_p6, "cov_p1_p7": cov_p1_p7,
     }
 
 
 def generate_figures(res):
     configure_style()
 
-    # Figure 1: P1-P6 Partition Matrix + 11x11 Blind-Man Substitution Heatmap
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.4), gridspec_kw={"width_ratios": [1.02, 1.12]})
+    # Figure 1: P1-P7 Partition Matrix + 11x11 Blind-Man Substitution Heatmap
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 5.4), gridspec_kw={"width_ratios": [1.08, 1.12]})
     code_map = {"DELEGATE": 0, "CO-OP": 1, "PRIMARY": 2}
-    mat = np.zeros((11, 6), dtype=int)
+    mat = np.zeros((11, 7), dtype=int)
     for i, op in enumerate(OP_NAMES):
-        for j, pid in enumerate(P1_P6_IDS):
-            mat[i, j] = code_map[P1_P6_PARTITION[op][pid]]
+        for j, pid in enumerate(P1_P7_IDS):
+            mat[i, j] = code_map[P1_P7_PARTITION[op][pid]]
     cmap = ListedColormap(["#E2E8F0", "#99F6E4", "#0F766E"])
     ax1.imshow(mat, cmap=cmap, aspect="auto", vmin=0, vmax=2)
-    ax1.set_xticks(np.arange(6))
-    ax1.set_xticklabels(["P1\nRoot", "P2\nBridge", "P3\nEngine", "P4\nCKT", "P5\nCognition", "P6\nCosmos"], fontsize=8.2)
+    ax1.set_xticks(np.arange(7))
+    ax1.set_xticklabels(["P1\nRoot", "P2\nBridge", "P3\nEngine", "P4\nCKT", "P5\nCognition", "P6\nCosmos", "P7\nPBI"], fontsize=8.0)
     ax1.set_yticks(np.arange(11))
     ax1.set_yticklabels(OP_NAMES, fontsize=8.3)
-    ax1.set_xticks(np.arange(-0.5, 6, 1), minor=True)
+    ax1.set_xticks(np.arange(-0.5, 7, 1), minor=True)
     ax1.set_yticks(np.arange(-0.5, 11, 1), minor=True)
     ax1.grid(which="minor", color="white", linestyle="-", linewidth=1.8)
     ax1.tick_params(which="minor", bottom=False, left=False)
     for i, op in enumerate(OP_NAMES):
-        for j, pid in enumerate(P1_P6_IDS):
-            role = P1_P6_PARTITION[op][pid]
+        for j, pid in enumerate(P1_P7_IDS):
+            role = P1_P7_PARTITION[op][pid]
             lbl = "PRI" if role == "PRIMARY" else ("CO-OP" if role == "CO-OP" else "DEL")
             col = "white" if role == "PRIMARY" else "#0F172A"
-            ax1.text(j, i, lbl, ha="center", va="center", fontsize=7.3, fontweight="bold", color=col)
-    ax1.set_title("A. Canonical P1-P6 Epistemic Co-Operation Partition")
+            ax1.text(j, i, lbl, ha="center", va="center", fontsize=7.0, fontweight="bold", color=col)
+    ax1.set_title("A. Canonical P1-P7 Epistemic Co-Operation Partition")
     ax1.set_xlabel("Completed Framework Pillars (PRI=Primary, CO-OP=Support, DEL=Delegated)")
 
     dc = res["delta_c"]
@@ -332,11 +332,11 @@ def generate_figures(res):
     ax2.set_xlabel(r"Supplied Answer Frame $\omega_a$ (cells in $10^{-3}$; $\min=1.11\times 10^{-3}>0$)")
     ax2.set_ylabel(r"Demanded Question Operator $\omega_q$")
 
-    fig.suptitle(r"Complete Understanding Standard ($\Phi_{\mathrm{comp}}$) — P1-P6 Co-Operation Closure & Blind-Man Friction",
+    fig.suptitle(r"Complete Understanding Standard ($\Phi_{\mathrm{comp}}$) — P1-P7 Co-Operation Closure & Blind-Man Friction",
                  fontsize=12, fontweight="bold", color=NAVY, y=1.01)
     fig.tight_layout()
     for ext in ("png", "svg"):
-        fig.savefig(FIG_DIR / f"fig_consilience_p1_p6_1_operator_matrix_and_blind_men_excess.{ext}", bbox_inches="tight")
+        fig.savefig(FIG_DIR / f"fig_consilience_p1_p7_1_operator_matrix_and_blind_men_excess.{ext}", bbox_inches="tight")
     plt.close(fig)
 
     # Figure 2: Strict vs Graded Scores + 5-Regime Macro CAKI Trajectories
@@ -344,12 +344,12 @@ def generate_figures(res):
     regimes = res["regimes"]
     order = [
         "1. Single Pillar Blind Man (P3)",
-        "2. Unaligned P1-P6 (Mismatch)",
-        "3. Contaminated P1-P6 (Chi>0)",
-        "4. Partial Stack (P1-P4 / P1-P5)",
-        "5. Linked P1-P6 Consilience",
+        "2. Unaligned P1-P7 (Mismatch)",
+        "3. Contaminated P1-P7 (Chi>0)",
+        "4. Partial Stack (P1-P6)",
+        "5. Linked P1-P7 Consilience",
     ]
-    short = ["1. Single\nBlind Man", "2. Unaligned\nP1-P6", "3. Contam.\n(Chi>0)", "4. Partial\n(P1-P5)", "5. Linked\nP1-P6 Co-Op"]
+    short = ["1. Single\nBlind Man", "2. Unaligned\nP1-P7", "3. Contam.\n(Chi>0)", "4. Partial\n(P1-P6)", "5. Linked\nP1-P7 Co-Op"]
     x = np.arange(len(order))
     w = 0.34
     u_s = [regimes[k]["u_strict"] for k in order]
@@ -372,21 +372,21 @@ def generate_figures(res):
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    t_grid = np.arange(len(regimes["5. Linked P1-P6 Consilience"]["caki_hist"])) * res["dt"]
+    t_grid = np.arange(len(regimes["5. Linked P1-P7 Consilience"]["caki_hist"])) * res["dt"]
     styles = [
-        ("5. Linked P1-P6 Consilience",       TEAL,    "-",  2.6),
-        ("4. Partial Stack (P1-P4 / P1-P5)",  BLUE,    "--", 2.0),
-        ("2. Unaligned P1-P6 (Mismatch)",     AMBER,   "-.", 2.0),
+        ("5. Linked P1-P7 Consilience",       TEAL,    "-",  2.6),
+        ("4. Partial Stack (P1-P6)",          BLUE,    "--", 2.0),
+        ("2. Unaligned P1-P7 (Mismatch)",     AMBER,   "-.", 2.0),
         ("1. Single Pillar Blind Man (P3)",   SLATE,   ":",  2.0),
-        ("3. Contaminated P1-P6 (Chi>0)",     CRIMSON, "-",  1.8),
+        ("3. Contaminated P1-P7 (Chi>0)",     CRIMSON, "-",  1.8),
     ]
     for nm, col, ls, lw in styles:
         st = regimes[nm]
         tag = f"U_s={st['u_strict']:.2f}, CAKI={st['caki_final']:.3f}"
         ax2.plot(t_grid, st["caki_hist"], color=col, ls=ls, lw=lw, label=f"{nm} [{tag}]")
-    ax2.axhline(V_INF_P1_P6, color=NAVY, ls="--", lw=1.4,
-                label=rf"Coupled P1-P6 Ceiling $v_\infty = {V_INF_P1_P6:.4f}$")
-    ax2.set_title(r"B. Contractive Knowledge Index $\mathrm{CAKI}_{\mathrm{P1\text{-}P6}}(t)$ Across Regimes")
+    ax2.axhline(V_INF_P1_P7, color=NAVY, ls="--", lw=1.4,
+                label=rf"Coupled P1-P7 Ceiling $v_\infty = {V_INF_P1_P7:.4f}$")
+    ax2.set_title(r"B. Contractive Knowledge Index $\mathrm{CAKI}_{\mathrm{P1\text{-}P7}}(t)$ Across Regimes")
     ax2.set_xlabel("Epistemic Integration Time [s]")
     ax2.set_ylabel(r"Contractive Index $\mathrm{CAKI}(t)$")
     ax2.set_ylim(-0.02, 1.04)
@@ -395,17 +395,17 @@ def generate_figures(res):
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.suptitle(r"P1-P6 Epistemic Consilience Standard — Zero-Rubber-Stamp Audit & Macro Knowledge-Density Dominance",
+    fig.suptitle(r"P1-P7 Epistemic Consilience Standard — Zero-Rubber-Stamp Audit & Macro Knowledge-Density Dominance",
                  fontsize=11.8, fontweight="bold", color=NAVY, y=1.01)
     fig.tight_layout()
     for ext in ("png", "svg"):
-        fig.savefig(FIG_DIR / f"fig_consilience_p1_p6_2_consilience_scores_and_caki_regimes.{ext}", bbox_inches="tight")
+        fig.savefig(FIG_DIR / f"fig_consilience_p1_p7_2_consilience_scores_and_caki_regimes.{ext}", bbox_inches="tight")
     plt.close(fig)
     print(f"[SAVED] Consilience figures -> {FIG_DIR}")
 
 
 def main():
-    print("=== COMPLETE UNDERSTANDING & EPISTEMIC CONSILIENCE STANDARD (PILLARS 1-6) ===")
+    print("=== COMPLETE UNDERSTANDING & EPISTEMIC CONSILIENCE STANDARD (PILLARS 1-7) ===")
     res = run_consilience_validation()
     generate_figures(res)
     print("CONSILIENCE STANDARD VALIDATION COMPLETE (ALL ASSERTIONS PASSED).")
