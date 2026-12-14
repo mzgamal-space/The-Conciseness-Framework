@@ -170,7 +170,7 @@ def generate_architecture_diagram():
         bbox=dict(boxstyle="round,pad=0.2", facecolor="#FEF2F2", edgecolor="#FCA5A5", lw=0.9),
     )
 
-    # Completed Series Apex: Pillar 7 — Prime-Base Intelligence (v1.0)
+    # Completed Series Apex: Pillar 7 — Prime-Base Intelligence (v1.20)
     forth = FancyBboxPatch(
         (1.35, 0.30), 7.30, 1.05,
         boxstyle="round,pad=0.06,rounding_size=0.14",
@@ -179,10 +179,10 @@ def generate_architecture_diagram():
     ax.add_patch(forth)
     ax.text(
         5.0, 0.84,
-        "PILLAR 7 — AI & Agency Domain (v1.0): Prime-Base Intelligence (PBI)\n"
-        "Log-Barrier Prop 1.1 | Vectorized FDSA -> QCA -> Actualizer (NumPy/JAX) |\n"
-        "L0-L3 + P-19/P-20/Thm D | PGSA Safety & Hard Sovereignty | Live GPT-2 Steering",
-        ha="center", va="center", fontsize=7.9, color=NAVY, linespacing=1.32, fontweight="bold",
+        "PILLAR 7 — AI & Agency Domain (v1.20): Prime-Base Intelligence (PBI)\n"
+        "Log-Barrier Prop 1.1 | ClusteredLMHeadQCA + FDSA -> Actualizer | ConsilienceStandard & L4->L3\n"
+        "L0-L3 + P-19/P-20/Thm D | PGSA & AGIOS (OpenCI || OpenDI/OpenGI -> OpenDC) | T4 GPU + Qwen2.5",
+        ha="center", va="center", fontsize=7.6, color=NAVY, linespacing=1.32, fontweight="bold",
     )
     for cx in (2.60, 7.40):
         ax.annotate(
