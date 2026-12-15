@@ -1,0 +1,4 @@
+OpenAlex API Terms of Use Notification
+Date: 2026-12-07
+Service: https://help.openalex.org/
+Notice: Users are responsible for complying with OpenAlex's terms of use and rate limits, and with the licenses and terms that apply to any metadata or materials retrieved.

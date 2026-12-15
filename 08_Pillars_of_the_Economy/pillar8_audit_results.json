@@ -1,0 +1,100 @@
+{
+  "test1_dual_centralization": {
+    "prop11_max_err": 2.220446049250313e-16,
+    "n_crit_dictatorial": 65,
+    "omega_pragmatic_cap": 120.0,
+    "omega_totalitarian": 100.0,
+    "omega_coex": 860.0,
+    "eig_sub_wall": -1.2499999999999991,
+    "eig_coex": 0.30000000000000004,
+    "p_budget": 1200.0
+  },
+  "test2_three_cycles_minsky": {
+    "max_re_eig_balanced": -0.5000924525957848,
+    "max_re_eig_speculative_ref": 0.7409181443774956,
+    "rho_dec_balanced": 1.0956599873932487,
+    "rho_dec_financialized": 7.143259349632598,
+    "y_cm_crash_drop_pct": 56.62229189762898,
+    "y_cm_recovered": 119.67447565592377
+  },
+  "test3_five_baskets_kkt": {
+    "u_b_star": [
+      0.2000013574781267,
+      0.47926474571590333,
+      0.05041139367569697,
+      0.0335227959226294,
+      0.23679970720764368
+    ],
+    "kkt_residual": 1.734723475976807e-18,
+    "std_5basket_pct": 5.459691535538995,
+    "std_single_pcts": [
+      16.0,
+      9.0,
+      28.000000000000004,
+      18.0,
+      11.0
+    ],
+    "var_reduction_vs_best_pct": 63.199713996004746,
+    "var_reduction_vs_mean_pct": 90.48268465413915,
+    "hr_caki_corr": 0.9983461027217424
+  },
+  "test4_tax_dwl_and_zakat": {
+    "dwl_integral_err": 5.684341886080802e-14,
+    "dwl_max_flow_tax": 118.30678197542095,
+    "dwl_rent_neutral": 0.0,
+    "gini_unregulated": 0.9649551179016818,
+    "gini_flow_tax": 0.5225347872620794,
+    "gini_zakat_coex": 0.25394951165616386,
+    "survival_pct_unregulated": 10.6,
+    "survival_pct_zakat_coex": 100.0,
+    "velocity_zakat_vs_flow_ratio": 2.063111631394642
+  },
+  "test5_finitude_and_monopoly": {
+    "r_max": 100.0,
+    "r_bio_open_final": 62.293788673469074,
+    "a_abund_monopoly_final": 0.5899797708858453,
+    "a_abund_open_final": 1.2320259385543029,
+    "omega_monopoly_final": 346.613115395434,
+    "omega_open_final": 972.5
+  },
+  "test6_self_sufficiency_trade": {
+    "survival_pct_staged": 100.0,
+    "survival_pct_premature": 7.000000000000001,
+    "mean_cum_wealth_staged": 170.13723789326806,
+    "mean_cum_wealth_premature": 156.44487134374924,
+    "min_p_hat_staged": 1.0,
+    "min_p_hat_premature": 0.47135091107408666
+  },
+  "test7_transparency_and_chh": {
+    "u_strict_transparent": 0.9841273200552851,
+    "c_contra_clandestine": 65.68633104092515,
+    "caki_transparent": 0.9446128765781042,
+    "caki_clandestine": 0.0,
+    "g_chh_constitutional": 0.97,
+    "g_chh_clandestine": 0.2849999999999999
+  },
+  "test8_proactive_negotiation_spe": {
+    "coop_spe_rate_ethical_credible_pct": 100.0,
+    "myopic_concede_rate_pct": 100.0,
+    "x_objective_bias": 0.5
+  },
+  "test9_conspiracy_damping": {
+    "r0_panic_unchecked": 2.8,
+    "r0_panic_deconstructed": 0.5599999999999999,
+    "i_con_final_unchecked": 0.09729145499684347,
+    "i_con_final_deconstructed": 3.695531628228951e-17,
+    "caki_unchecked": 0.6030468069797488,
+    "caki_deconstructed": 0.9465004697148166
+  },
+  "test10_p7_p8_consilience_closure": {
+    "consumption_coex_final": 2.85698105632739,
+    "consumption_capture_final": 0.9230882445942077,
+    "p_wisdom_final_bits_per_s": 398.8428159291759,
+    "v_inf_p1_p8": 0.8928571428571428,
+    "caki_macro_p1_p7_under_8": 0.7670336112268819,
+    "caki_macro_p1_p8": 0.7931024686122543,
+    "zeta_macro_p1_p8": 2.5264682940831977,
+    "u_strict_p1_p8": 0.9841273200552851,
+    "u_graded_p1_p8": 0.9259259259259258
+  }
+}
